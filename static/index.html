@@ -6,7 +6,8 @@
 <title>Sonhos em Detalhes · Decoração de festas</title>
 <meta name="description" content="Decoração de festas para casamentos, festas infantis, chá de bebê, chá revelação, confraternizações, congressos e festas adultas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Gloock e Outfit são os textos do site; Instrument Sans é a fonte reserva do título enquanto a Montreal não estiver instalada -->
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- Os estilos (cores, fontes, layout) ficam no arquivo style.css -->
 <link rel="stylesheet" href="style.css">
@@ -27,24 +28,30 @@
 
 <main id="inicio">
 
-  <!-- ===== TOPO (HERO): EDITE os textos abaixo ===== -->
-  <div class="wrap hero">
-    <div>
-      <h1>Cada detalhe da sua festa, do jeito que você sonhou</h1>
-      <p>Decoração para casamentos, aniversários, chás, confraternizações e congressos. Escolha uma paleta ao lado e veja o clima da sua festa.</p>
+  <!-- ===== TOPO (HERO): título grande no meio, com as decorações passando ao fundo =====
+       As imagens são geradas pelo script.js a partir da lista de decorações. -->
+  <div class="hero" role="region" aria-roledescription="carrossel" aria-label="Decorações em destaque">
+    <div class="slides" id="slides"></div>
+    <div class="veu"></div>
+
+    <div class="hero-conteudo">
+      <h1 class="titulo">Sonhos em Detalhes</h1>
+      <p class="lema">Cada detalhe da sua festa, do jeito que você sonhou</p>
       <div class="botoes">
         <a class="btn" href="#decoracoes">Ver decorações</a>
         <a class="btn vazio" href="#contato">Pedir orçamento</a>
       </div>
     </div>
-    <div class="festa">
-      <svg id="heroSvg" viewBox="0 0 520 420" role="img" aria-label="Arco de balões sobre uma mesa de festa"></svg>
-      <div class="paleta" id="paletas" role="radiogroup" aria-label="Paleta de cores da festa"><span>Paleta</span></div>
+
+    <div class="controles">
+      <span class="legenda" id="legenda" aria-live="off"></span>
+      <div class="pontos" id="pontos"></div>
+      <button class="pausa" id="pausa" type="button">Pausar</button>
     </div>
   </div>
 
   <!-- ===== VITRINE: filtros e cartões são gerados pelo script.js ===== -->
-  <section id="decoracoes" style="padding-top:16px">
+  <section id="decoracoes">
     <div class="wrap">
       <div class="topo-secao">
         <h2>Nossas decorações</h2>
@@ -59,7 +66,7 @@
     <div class="wrap">
       <h2>Como funciona</h2>
       <div class="passos">
-        <div class="passo"><h3>Conte sobre a festa</h3><p>Nos diga o tipo de evento, a data, o local e quantos convidados você espera.</p></div>
+        <div class="passo"><h3>Conte sobre a festa</h3><p>Nos diga o tipo de evento, a data, o local, pode enviar uma foto de inspiração ou modelo que deseja.</p></div>
         <div class="passo"><h3>Receba a proposta</h3><p>Montamos um projeto com as cores e os itens escolhidos e enviamos o orçamento.</p></div>
         <div class="passo"><h3>Relaxe no dia</h3><p>Nossa equipe monta tudo antes da festa e desmonta depois. Você só aproveita.</p></div>
       </div>
@@ -78,7 +85,6 @@
         <label>Seu nome<input id="fNome" required autocomplete="name"></label>
         <label>Tipo de festa<select id="fTipo"></select></label>
         <label>Data prevista<input id="fData" type="date"></label>
-        <label>Número de convidados<input id="fConv" type="number" min="1" inputmode="numeric"></label>
         <label>Detalhes (cores, tema, local)<textarea id="fMsg" rows="3"></textarea></label>
         <button class="btn" type="submit">Enviar pelo WhatsApp</button>
       </form>

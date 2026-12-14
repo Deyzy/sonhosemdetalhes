@@ -3,8 +3,8 @@
    ========================================================== */
 const LOJA = {
   nome: "Sonhos em Detalhes",
-  whatsapp: "5511999999999",          // só números: 55 + DDD + número
-  instagram: "@sonhosemdetalhes",
+  whatsapp: "5511947904688",          // só números: 55 + DDD + número
+  instagram: "@sonhosemdetalhes_",
   email: "contato@sonhosemdetalhes.com.br",
   endereco: "Rua das Flores, 120 · Osasco, SP",
   horario: "Segunda a sábado, das 9h às 18h"
@@ -27,15 +27,18 @@ const CATEGORIAS = [
 ];
 
 /* ==========================================================
-   3) PALETAS DO TOPO  →  cores dos balões (4 cores por paleta)
-   A primeira da lista é a que aparece quando a página abre.
+   3) SLIDESHOW DO TOPO  →  imagens que passam sozinhas atrás do título
+   As imagens vêm da lista DECORACOES (seção 4): cada item aparece uma vez.
+   - intervalo:  tempo de cada imagem, em milissegundos (5000 = 5 segundos)
+   - ordem:      "lista" mostra na ordem da lista; "aleatoria" embaralha a cada visita
+   - destaques:  OPCIONAL. Números dos itens que devem aparecer (1 = primeiro item da lista).
+                 Deixe [] para usar todos. Exemplo: [1, 3, 7] mostra só esses três.
    ========================================================== */
-const PALETAS = [
-  { nome:"Rosé",      cores:["#E9A7B5","#F6D5DB","#F9ECE5","#FFFFFF"] },
-  { nome:"Creme",     cores:["#F9ECE5","#FFFFFF","#014B43","#E9A7B5"] },
-  { nome:"Azul bebê", cores:["#9CC4E4","#D6E8F5","#FFFFFF","#F9ECE5"] },
-  { nome:"Vinho",     cores:["#7A2E4A","#C0768C","#E8C9A0","#F9ECE5"] }
-];
+const SLIDESHOW = {
+  intervalo: 5000,
+  ordem: "lista",
+  destaques: []
+};
 
 /* ==========================================================
    4) DECORAÇÕES  →  UM BLOCO POR ITEM. Copie um bloco para adicionar.
@@ -45,6 +48,7 @@ const PALETAS = [
    - cores:   [cor principal, cor de apoio, cor de detalhe]
    - fundo:   cor de fundo do desenho
    - imagem:  OPCIONAL. Caminho de uma foto ("fotos/arco.jpg"); ela substitui o desenho
+              na vitrine, na janela de detalhes E no slideshow do topo
    - inclui:  lista que aparece na janela de detalhes
    ========================================================== */
 const DECORACOES = [
@@ -137,7 +141,7 @@ function desenho(p){
           [40,80,120,160,200,240,270].map((x,i)=>`<circle cx="${x}" cy="${68+(i%2?-6:10)}" r="9" fill="${a}"/>`).join("") +
           `<rect x="40" y="220" width="220" height="14" rx="4" fill="${b}"/><circle cx="110" cy="200" r="14" fill="${c}"/><circle cx="190" cy="200" r="14" fill="${a}"/>`; break;
   }
-  return `<svg viewBox="0 0 300 375" role="img" aria-label="${p.nome}"><rect width="300" height="375" fill="${p.fundo}"/>${s}</svg>`;
+  return `<svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.nome}"><rect width="300" height="375" fill="${p.fundo}"/>${s}</svg>`;
 }
 const imagem = p => p.imagem ? `<img src="${p.imagem}" alt="${p.nome}">` : desenho(p);
 
@@ -147,6 +151,40 @@ $("logoNome").textContent = LOJA.nome;
 $("rodapeEnd").textContent = `${LOJA.nome} · ${LOJA.endereco}`;
 $("rodapeCopy").textContent = `© ${new Date().getFullYear()} ${LOJA.nome}`;
 $("dados").innerHTML = `<li>WhatsApp: ${LOJA.whatsapp.replace(/^55(\d{2})(\d{4,5})(\d{4})$/,"($1) $2-$3")}</li><li>Instagram: ${LOJA.instagram}</li><li>E-mail: ${LOJA.email}</li><li>${LOJA.horario}</li>`;
+
+/* Slideshow do topo */
+function slideshow(){
+  let lista = SLIDESHOW.destaques.length
+    ? SLIDESHOW.destaques.map(n => DECORACOES[n-1]).filter(Boolean)
+    : DECORACOES.slice();
+  if(SLIDESHOW.ordem === "aleatoria") lista.sort(() => Math.random() - .5);
+  if(!lista.length) return;
+
+  $("slides").innerHTML = lista.map((p,i) => `<div class="slide${i===0?" ativo":""}" aria-hidden="${i!==0}">${imagem(p)}</div>`).join("");
+  $("pontos").innerHTML = lista.map((p,i) => `<button class="ponto" data-n="${i}" aria-label="Ver ${p.nome}" aria-current="${i===0}"></button>`).join("");
+
+  const slides = document.querySelectorAll(".slide"), pontos = document.querySelectorAll(".ponto");
+  let atual = 0, timer = null, pausado = false;
+
+  function ir(n){
+    atual = (n + lista.length) % lista.length;
+    slides.forEach((s,i) => { s.classList.toggle("ativo", i===atual); s.setAttribute("aria-hidden", i!==atual); });
+    pontos.forEach((d,i) => d.setAttribute("aria-current", i===atual));
+    $("legenda").textContent = `${lista[atual].cat} · ${lista[atual].nome}`;
+  }
+  function tocar(){ parar(); if(!pausado && lista.length>1) timer = setInterval(() => ir(atual+1), SLIDESHOW.intervalo); }
+  function parar(){ clearInterval(timer); }
+
+  $("pontos").addEventListener("click", e => { const b=e.target.closest("[data-n]"); if(!b) return; ir(+b.dataset.n); tocar(); });
+  $("pausa").addEventListener("click", () => {
+    pausado = !pausado;
+    $("pausa").textContent = pausado ? "Continuar" : "Pausar";
+    pausado ? parar() : tocar();
+  });
+  document.addEventListener("visibilitychange", () => document.hidden ? parar() : tocar());
+
+  ir(0); tocar();
+}
 
 /* Vitrine com filtros */
 let filtro = CATEGORIAS[0];
@@ -181,37 +219,14 @@ function abrir(i){
 $("dFechar").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if(e.target===dlg) dlg.close(); });
 
-/* Topo: arco de balões que muda de cor */
-let paleta = PALETAS[0];
-function balaoHero(){
-  const cx=260, cy=270, rx=200, ry=190, n=22; let s="";
-  for(let i=0;i<n;i++){
-    const t = Math.PI - (i/(n-1))*Math.PI;
-    const x = cx + rx*Math.cos(t) + ((i*37)%11-5);
-    const y = cy - ry*Math.sin(t) + ((i*53)%13-6);
-    const r = 20 + (i*29)%13;
-    s += `<circle class="balao" data-k="${i%paleta.cores.length}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${paleta.cores[i%paleta.cores.length]}"/>`;
-  }
-  s += `<rect x="130" y="320" width="260" height="14" rx="5" fill="#014B43"/><rect x="146" y="334" width="10" height="70" fill="#014B43"/><rect x="364" y="334" width="10" height="70" fill="#014B43"/><rect x="210" y="274" width="100" height="46" rx="8" fill="#F9ECE5"/><circle cx="260" cy="262" r="12" fill="#014B43"/>`;
-  $("heroSvg").innerHTML = s;
-}
-function paletas(){
-  $("paletas").innerHTML = `<span>Paleta</span>` + PALETAS.map((p,i)=>`<button role="radio" aria-checked="${p===paleta}" data-p="${i}"><i style="background:${p.cores[0]}"></i>${p.nome}</button>`).join("");
-}
-$("paletas").addEventListener("click", e => {
-  const b = e.target.closest("[data-p]"); if(!b) return;
-  paleta = PALETAS[+b.dataset.p];
-  document.querySelectorAll(".balao").forEach(c => c.setAttribute("fill", paleta.cores[+c.dataset.k]));
-  paletas();
-});
-
 /* Formulário de orçamento → WhatsApp */
 $("fTipo").innerHTML = CATEGORIAS.slice(1).map(c=>`<option>${c}</option>`).join("");
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   const data = $("fData").value ? $("fData").value.split("-").reverse().join("/") : "ainda não definida";
-  const txt = `Olá! Meu nome é ${$("fNome").value}. Quero um orçamento para ${$("fTipo").value}.\nData: ${data}\nConvidados: ${$("fConv").value||"a definir"}\n${$("fMsg").value}`;
+  const detalhes = $("fMsg").value.trim();
+  const txt = `Olá! Meu nome é ${$("fNome").value}. Quero um orçamento para ${$("fTipo").value}.\nData: ${data}` + (detalhes ? `\n${detalhes}` : "");
   window.open(zap(txt), "_blank", "noopener");
 });
 
-chips(); vitrine(); balaoHero(); paletas();
+chips(); vitrine(); slideshow();

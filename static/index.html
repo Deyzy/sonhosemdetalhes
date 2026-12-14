@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonhos em Detalhes · Decoração de festas</title>
+<meta name="description" content="Decoração de festas para casamentos, festas infantis, chá de bebê, chá revelação, confraternizações, congressos e festas adultas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Os estilos (cores, fontes, layout) ficam no arquivo style.css -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" id="logoNome">Sonhos em Detalhes</a>
+    <nav aria-label="Principal">
+      <a href="#decoracoes">Decorações</a>
+      <a href="#como">Como funciona</a>
+      <a href="#contato">Orçamento</a>
+    </nav>
+    <a class="btn" href="#contato" style="padding:9px 20px">Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ===== TOPO (HERO): EDITE os textos abaixo ===== -->
+  <div class="wrap hero">
+    <div>
+      <h1>Cada detalhe da sua festa, do jeito que você sonhou</h1>
+      <p>Decoração para casamentos, aniversários, chás, confraternizações e congressos. Escolha uma paleta ao lado e veja o clima da sua festa.</p>
+      <div class="botoes">
+        <a class="btn" href="#decoracoes">Ver decorações</a>
+        <a class="btn vazio" href="#contato">Pedir orçamento</a>
+      </div>
+    </div>
+    <div class="festa">
+      <svg id="heroSvg" viewBox="0 0 520 420" role="img" aria-label="Arco de balões sobre uma mesa de festa"></svg>
+      <div class="paleta" id="paletas" role="radiogroup" aria-label="Paleta de cores da festa"><span>Paleta</span></div>
+    </div>
+  </div>
+
+  <!-- ===== VITRINE: filtros e cartões são gerados pelo script.js ===== -->
+  <section id="decoracoes" style="padding-top:16px">
+    <div class="wrap">
+      <div class="topo-secao">
+        <h2>Nossas decorações</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo de festa"></div>
+      </div>
+      <div class="grade" id="grade" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===== COMO FUNCIONA: EDITE ou apague passos ===== -->
+  <section class="como" id="como">
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <div class="passos">
+        <div class="passo"><h3>Conte sobre a festa</h3><p>Nos diga o tipo de evento, a data, o local e quantos convidados você espera.</p></div>
+        <div class="passo"><h3>Receba a proposta</h3><p>Montamos um projeto com as cores e os itens escolhidos e enviamos o orçamento.</p></div>
+        <div class="passo"><h3>Relaxe no dia</h3><p>Nossa equipe monta tudo antes da festa e desmonta depois. Você só aproveita.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTATO / ORÇAMENTO ===== -->
+  <section id="contato">
+    <div class="wrap contato">
+      <div>
+        <h2>Vamos planejar a sua festa?</h2>
+        <p>Preencha ao lado e o pedido abre direto no nosso WhatsApp, já com as informações da sua festa.</p>
+        <ul class="dados" id="dados"></ul>
+      </div>
+      <form id="form">
+        <label>Seu nome<input id="fNome" required autocomplete="name"></label>
+        <label>Tipo de festa<select id="fTipo"></select></label>
+        <label>Data prevista<input id="fData" type="date"></label>
+        <label>Número de convidados<input id="fConv" type="number" min="1" inputmode="numeric"></label>
+        <label>Detalhes (cores, tema, local)<textarea id="fMsg" rows="3"></textarea></label>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span id="rodapeEnd"></span><span id="rodapeCopy"></span></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitulo">
+  <button class="fechar" id="dFechar" aria-label="Fechar">×</button>
+  <div class="detalhe">
+    <div class="arte" id="dArte"></div>
+    <div class="info">
+      <span class="cat" id="dCat"></span>
+      <h3 id="dTitulo"></h3>
+      <p id="dDesc"></p>
+      <ul id="dInclui"></ul>
+      <strong id="dPreco"></strong>
+      <a class="btn" id="dZap" href="#" target="_blank" rel="noopener">Pedir este item no WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- Os dados da loja, categorias e decorações ficam no arquivo script.js -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,22 +1,4 @@
 /* ==========================================================
-   FONTE MONTREAL (usada no título grande e no logo)
-   A Montreal não existe no Google Fonts. Baixe o arquivo da fonte
-   (por exemplo "PP Neue Montreal") e coloque na pasta  fonts/  com
-   um destes nomes. Se o arquivo não estiver lá, o site usa a
-   Instrument Sans, que é parecida, até você colocar a Montreal.
-   ========================================================== */
-@font-face{
-  font-family:"Montreal";
-  src:local("PP Neue Montreal Medium"),local("Neue Montreal Medium"),
-      url("fonts/NeueMontreal-Medium.woff2") format("woff2"),
-      url("fonts/NeueMontreal-Medium.woff") format("woff"),
-      url("fonts/NeueMontreal-Medium.otf") format("opentype");
-  font-weight:500;
-  font-style:normal;
-  font-display:swap;
-}
-
-/* ==========================================================
    CORES E FONTES  →  EDITE AQUI para mudar o visual do site
    ========================================================== */
 :root{
@@ -30,7 +12,6 @@
   --cartao:  #FFFDFB;   /* fundo de cartões e campos */
   --linha:   #E5D2C7;   /* bordas */
 
-  --fonte-destaque:"Montreal","Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --fonte-titulo:"Gloock",Georgia,serif;
   --fonte-texto:"Outfit",system-ui,sans-serif;
 }
@@ -48,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Cabeçalho */
 header{position:sticky;top:0;z-index:20;background:var(--fundo);border-bottom:1px solid var(--linha)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{font-family:var(--fonte-destaque);font-weight:500;font-size:1.35rem;letter-spacing:-.01em;text-decoration:none}
+.logo{font-family:var(--fonte-titulo);font-size:1.35rem;text-decoration:none}
 nav{display:flex;gap:24px}
 nav a{text-decoration:none;color:var(--suave);font-weight:500}
 nav a:hover{color:var(--texto);text-decoration:underline;text-decoration-color:var(--verde);text-underline-offset:6px;text-decoration-thickness:2px}
@@ -60,33 +41,19 @@ nav a:hover{color:var(--texto);text-decoration:underline;text-decoration-color:v
 .btn.vazio{background:transparent;color:var(--escuro)}
 .btn.vazio:hover{background:var(--escuro);border-color:var(--escuro);color:var(--creme)}
 
-/* ===== Topo (hero): título no meio e slideshow ao fundo ===== */
-.hero{position:relative;min-height:min(86vh,820px);display:grid;place-items:center;text-align:center;overflow:hidden;color:var(--creme);background:var(--escuro)}
-.slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.slide.ativo{opacity:1}
-.slide svg,.slide img{width:100%;height:100%;display:block;object-fit:cover}
-/* véu verde escuro por cima das imagens, para o título ficar legível */
-.veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,75,67,.55),rgba(1,45,40,.72))}
-.hero-conteudo{position:relative;z-index:2;padding:40px 20px 110px;max-width:1100px}
-.titulo{font-family:var(--fonte-destaque);font-weight:500;font-size:clamp(3.1rem,12.5vw,9.5rem);line-height:.95;letter-spacing:-.035em;text-wrap:balance}
-.lema{font-size:clamp(1.05rem,2.2vw,1.45rem);margin:24px auto 32px;max-width:34ch;opacity:.96}
-.hero .botoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.hero .btn{background:var(--creme);border-color:var(--creme);color:var(--escuro)}
-.hero .btn:hover{background:var(--verde);border-color:var(--verde);color:#fff}
-.hero .btn.vazio{background:transparent;color:var(--creme)}
-.hero .btn.vazio:hover{background:var(--creme);border-color:var(--creme);color:var(--escuro)}
-.hero :focus-visible{outline-color:var(--creme)}
-
-.controles{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:14px 20px 18px}
-.legenda{font-size:.92rem;font-weight:500;opacity:.95;min-width:0;flex:1 1 220px;text-align:left}
-.pontos{display:flex;flex-wrap:wrap;justify-content:center}
-.ponto{width:26px;height:26px;border:0;background:none;padding:0;display:grid;place-items:center}
-.ponto::before{content:"";width:10px;height:10px;border-radius:999px;background:var(--creme);opacity:.5;transition:width .3s,opacity .3s}
-.ponto[aria-current="true"]::before{width:22px;opacity:1}
-.pausa{border:1.5px solid var(--creme);background:transparent;color:var(--creme);padding:6px 16px;border-radius:999px;font-size:.9rem;font-weight:500;flex:0 0 auto;margin-left:auto}
-.pausa:hover{background:var(--creme);color:var(--escuro)}
-@media(max-width:640px){.legenda{flex-basis:100%;text-align:center;order:3}.controles{justify-content:center}.pausa{margin-left:0}}
+/* Topo */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:48px 0 64px}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem)}
+.hero p{max-width:44ch;color:var(--suave);margin:20px 0 28px}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+.festa{background:var(--verde);border-radius:28px;padding:20px 20px 16px}
+.festa svg{display:block;width:100%;height:auto}
+.paleta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;color:var(--creme);font-size:.95rem;font-weight:500}
+.paleta button{border:1px solid transparent;background:var(--creme);color:var(--escuro);padding:6px 14px;border-radius:999px;font-weight:500;display:flex;align-items:center;gap:8px}
+.paleta button[aria-checked="true"]{background:var(--escuro);color:var(--creme)}
+.paleta i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid #0003}
+.balao{transition:fill .5s}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px}}
 
 /* Seções */
 section{padding:64px 0}

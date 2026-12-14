@@ -6,8 +6,7 @@
 <title>Sonhos em Detalhes · Decoração de festas</title>
 <meta name="description" content="Decoração de festas para casamentos, festas infantis, chá de bebê, chá revelação, confraternizações, congressos e festas adultas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<!-- Gloock e Outfit são os textos do site; Instrument Sans é a fonte reserva do título enquanto a Montreal não estiver instalada -->
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- Os estilos (cores, fontes, layout) ficam no arquivo style.css -->
 <link rel="stylesheet" href="style.css">
@@ -28,30 +27,24 @@
 
 <main id="inicio">
 
-  <!-- ===== TOPO (HERO): título grande no meio, com as decorações passando ao fundo =====
-       As imagens são geradas pelo script.js a partir da lista de decorações. -->
-  <div class="hero" role="region" aria-roledescription="carrossel" aria-label="Decorações em destaque">
-    <div class="slides" id="slides"></div>
-    <div class="veu"></div>
-
-    <div class="hero-conteudo">
-      <h1 class="titulo">Sonhos em Detalhes</h1>
-      <p class="lema">Cada detalhe da sua festa, do jeito que você sonhou</p>
+  <!-- ===== TOPO (HERO): EDITE os textos abaixo ===== -->
+  <div class="wrap hero">
+    <div>
+      <h1>Cada detalhe da sua festa, do jeito que você sonhou</h1>
+      <p>Decoração para casamentos, aniversários, chás, confraternizações e congressos. Escolha uma paleta ao lado e veja o clima da sua festa.</p>
       <div class="botoes">
         <a class="btn" href="#decoracoes">Ver decorações</a>
         <a class="btn vazio" href="#contato">Pedir orçamento</a>
       </div>
     </div>
-
-    <div class="controles">
-      <span class="legenda" id="legenda" aria-live="off"></span>
-      <div class="pontos" id="pontos"></div>
-      <button class="pausa" id="pausa" type="button">Pausar</button>
+    <div class="festa">
+      <svg id="heroSvg" viewBox="0 0 520 420" role="img" aria-label="Arco de balões sobre uma mesa de festa"></svg>
+      <div class="paleta" id="paletas" role="radiogroup" aria-label="Paleta de cores da festa"><span>Paleta</span></div>
     </div>
   </div>
 
   <!-- ===== VITRINE: filtros e cartões são gerados pelo script.js ===== -->
-  <section id="decoracoes">
+  <section id="decoracoes" style="padding-top:16px">
     <div class="wrap">
       <div class="topo-secao">
         <h2>Nossas decorações</h2>
